@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIKOJET - Create Account</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#FFF8F3;padding:16px}
+.box{max-width:420px;margin:0 auto;background:#fff;border-radius:20px;padding:22px;border:1px solid #FFE0CC}
+.logo{text-align:center;margin-bottom:14px}
+.logo img{width:60px;height:60px;border-radius:14px;object-fit:cover}
+.logo h1{color:#FF5A00;font-size:26px}
+.logo p{color:#666;font-size:13px}
+label{display:block;font-size:13px;font-weight:800;margin:14px 0 6px;color:#333}
+label span{color:#FF5A00}
+input{width:100%;padding:13px;border-radius:12px;border:1.5px solid #ddd;font-size:14px;outline:none}
+input:focus{border-color:#FF5A00}
+.hint{font-size:11px;color:#888;margin-top:4px}
+.btn{width:100%;padding:15px;background:linear-gradient(90deg,#FFB300,#E65100);color:#fff;border:none;border-radius:14px;font-weight:900;font-size:16px;margin-top:18px}
+.back{display:block;text-align:center;margin-top:14px;color:#E65100;text-decoration:none;font-weight:700;font-size:13px}
+.have{text-align:center;margin-top:12px;font-size:13px}
+.have a{color:#E65100;font-weight:800}
+</style>
+</head>
+<body>
+<div class="box">
+<div class="logo"><img src="file_0000000001c481f48e612a2be1ceb63d.png"><h1>MIKOJET</h1><p>Create your free account in 1 minute</p></div>
+
+<form onsubmit="alert('Welcome to MIKOJET! Account Created.'); window.location.href='login.html'; return false;">
+<label>Full Name <span>*</span></label>
+<input type="text" placeholder="e.g. John Ade" required>
+<div class="hint">Enter your full name as on your bank</div>
+
+<label>Email Address <span>*</span></label>
+<input type="email" placeholder="e.g. john@gmail.com" required>
+<div class="hint">We will send your verification code here</div>
+
+<label>Phone Number <span>*</span></label>
+<input type="tel" placeholder="e.g. 07062963383" required>
+<div class="hint">Enter your WhatsApp number</div>
+
+<label>Create Password <span>*</span></label>
+<input type="password" placeholder="At least 8 characters" minlength="8" required>
+<div class="hint">Use letters + numbers, e.g. Miko1234</div>
+
+<label>Confirm Password <span>*</span></label>
+<input type="password" placeholder="Type password again" minlength="8" required>
+
+<button class="btn" type="submit">Create Account →</button>
+</form>
+
+<p class="have">Already have account? <a href="login.html">Login here</a></p>
+<a class="back" href="index.html">← Back to Home</a>
+</div>
+</body>
+</html>
