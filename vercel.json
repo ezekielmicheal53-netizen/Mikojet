@@ -1,11 +1,9 @@
 {
   "rewrites": [
-    { "source": "/login", "destination": "/sign-in.html" },
-    { "source": "/signin", "destination": "/sign-in.html" },
-    { "source": "/sign-in", "destination": "/sign-in.html" },
-    { "source": "/signup", "destination": "/sign-up.html" },
-    { "source": "/sign-up", "destination": "/sign-up.html" },
-    { "source": "/get-started", "destination": "/sign-up.html" },
-    { "source": "/getstarted", "destination": "/sign-up.html" }
-  ]
-}
+    { "source": "/api/(.*)", "destination": "/server.js" },
+    { "source": "/login", "destination": "/login.html" },
+    { "source": "/signin", "destination": "/login.html" },
+    { "source": "/sign-in", "destination": "/login.html" },
+    { "source": "/signup", "destination": "/signup.html" },
+    { "source": "/sign-up", "destination": "/signup.html" },
+    { "source": "/get-started", "destination": "/
