@@ -25,9 +25,6 @@ input:focus{border-color:#FF5A00}
 .have{text-align:center;margin-top:12px;font-size:13px}
 .have a{color:#E65100;font-weight:800}
 .hidden{display:none!important}
-.pin-options{display:flex;gap:8px;margin-top:6px}
-.pin-opt{flex:1;padding:12px;border:1.5px solid #ddd;border-radius:12px;text-align:center;font-weight:900;font-size:14px;cursor:pointer;background:#fff}
-.pin-opt.active{border-color:#E65100;background:#FFF1E6;color:#E65100}
 .divider{text-align:center;color:#aaa;font-size:12px;margin:16px 0}
 .code-box{background:#FFF8F3;border:1px dashed #FFB88A;border-radius:14px;padding:14px;margin-top:14px}
 </style>
@@ -36,7 +33,6 @@ input:focus{border-color:#FF5A00}
 <div class="box">
 <div class="logo"><img src="file_0000000001c481f48e612a2be1ceb63d.png"><h1>MIKOJET</h1><p>Create your free account in 1 minute</p></div>
 
-<!-- ===== STEP 1: FORM ===== -->
 <div id="step1">
 <button class="btn-google" onclick="signupWithGoogle()">
 <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="20"> Continue with Google
@@ -56,25 +52,16 @@ input:focus{border-color:#FF5A00}
 <input id="phone" type="tel" placeholder="e.g. 07062963383">
 <div class="hint">Enter your WhatsApp number</div>
 
-<label>Choose Your PIN Length <span>*</span></label>
-<div class="pin-options">
-<div class="pin-opt active" id="opt4" onclick="setPinLen(4)">4 Digits</div>
-<div class="pin-opt" id="opt6" onclick="setPinLen(6)">6 Digits</div>
-<div class="pin-opt" id="opt8" onclick="setPinLen(8)">8 Digits</div>
-</div>
-<div class="hint">Pick how long you want your PIN. 4 = fast, 6 & 8 = more secure.</div>
-
-<label>Create PIN <span>*</span></label>
-<input id="pin1" type="password" inputmode="numeric" maxlength="4" placeholder="••••" style="text-align:center;letter-spacing:8px;font-size:20px">
-<div class="hint" id="pinHint">Your PIN is 4 digits. Example: 1234</div>
+<label>Create 6-Digit PIN <span>*</span></label>
+<input id="pin1" type="password" inputmode="numeric" maxlength="6" placeholder="••••••" style="text-align:center;letter-spacing:8px;font-size:20px">
+<div class="hint">Your PIN must be 6 digits. Example: 123456</div>
 
 <label>Confirm PIN <span>*</span></label>
-<input id="pin2" type="password" inputmode="numeric" maxlength="4" placeholder="••••" style="text-align:center;letter-spacing:8px;font-size:20px">
+<input id="pin2" type="password" inputmode="numeric" maxlength="6" placeholder="••••••" style="text-align:center;letter-spacing:8px;font-size:20px">
 
 <button class="btn" onclick="sendCode()">Create Account →</button>
 </div>
 
-<!-- ===== STEP 2: GMAIL CODE ===== -->
 <div id="step2" class="hidden">
 <label>Verify Your Gmail 📧</label>
 <p class="hint">We sent 6-digit code to <b id="showEmail"></b>. Check Inbox / Spam.</p>
@@ -92,21 +79,48 @@ input:focus{border-color:#FF5A00}
 </div>
 
 <script>
-// ===== CHANGE THESE TO YOUR EMAILJS KEYS =====
 const EMAILJS_PUBLIC_KEY = "YOUR_PUBLIC_KEY";
 const EMAILJS_SERVICE_ID = "YOUR_SERVICE_ID";
 const EMAILJS_TEMPLATE_ID = "YOUR_TEMPLATE_ID";
 emailjs.init(EMAILJS_PUBLIC_KEY);
-
-let pinLen = 4;
 let tempCode = "";
 let tempUser = {};
-
-function setPinLen(n){
-  pinLen = n;
-  document.querySelectorAll(".pin-opt").forEach(el=>el.classList.remove("active"));
-  document.getElementById("opt"+n).classList.add("active");
-  document.getElementById("pin1").maxLength = n;
-  document.getElementById("pin2").maxLength = n;
-  document.getElementById("pin1").placeholder = "•".repeat(n);
-  document.get
+function signupWithGoogle(){ alert("Google: Paste your Firebase Config to make real Google popup work. For now, fill form below - Gmail Code go verify you."); }
+function backToForm(){ document.getElementById("step2").classList.add("hidden"); document.getElementById("step1").classList.remove("hidden"); }
+function sendCode(isResend=false){
+  let name=document.getElementById("fullName").value.trim();
+  let email=document.getElementById("email").value.trim().toLowerCase();
+  let phone=document.getElementById("phone").value.trim();
+  let p1=document.getElementById("pin1").value.trim();
+  let p2=document.getElementById("pin2").value.trim();
+  if(isResend){ name=tempUser.name; email=tempUser.email; phone=tempUser.phone; p1=tempUser.pin; p2=tempUser.pin; }
+  if(!name||!email||!phone){ alert("Fill Full Name, Gmail and Phone"); return; }
+  if(!email.includes("@")){ alert("Enter correct Gmail"); return; }
+  if(p1.length!==6){ alert("Your PIN must be 6 digits"); return; }
+  if(p1!==p2){ alert("PIN no match. Type again"); return; }
+  let users=JSON.parse(localStorage.getItem("mikojet_users")||"{}");
+  if(users[email]){ alert("This Gmail don get account already. Go Login."); window.location.href="login.html"; return; }
+  tempUser={ name, email, phone, pin:p1, pinLen:6 };
+  tempCode=Math.floor(100000+Math.random()*900000).toString();
+  document.getElementById("showEmail").innerText=email;
+  emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, { to_email: email, to_name: name, code: tempCode, message: "Your MIKOJET code is: "+tempCode })
+  .then(()=>{ document.getElementById("step1").classList.add("hidden"); document.getElementById("step2").classList.remove("hidden"); alert("Code sent to Gmail! Check Inbox / Spam"); })
+  .catch(e=>{ alert("EmailJS never set yet. Your TEST code is: "+tempCode); document.getElementById("step1").classList.add("hidden"); document.getElementById("step2").classList.remove("hidden"); });
+}
+function verifyCode(){
+  let code=document.getElementById("verifyCode").value.trim();
+  if(code!==tempCode){ alert("Wrong code. Check Gmail again."); return; }
+  let deviceId=localStorage.getItem("mikojet_device")||"device_"+Math.random().toString(36).slice(2);
+  localStorage.setItem("mikojet_device",deviceId);
+  let user={ ...tempUser, trustedDevices:[deviceId], createdAt: new Date().toISOString() };
+  let users=JSON.parse(localStorage.getItem("mikojet_users")||"{}");
+  users[user.email]=user;
+  localStorage.setItem("mikojet_users",JSON.stringify(users));
+  localStorage.setItem("mikojet_user",JSON.stringify(user));
+  localStorage.setItem("mikojet_current",user.email);
+  alert("Welcome "+user.name+"! Account Created with 6-Digit PIN.");
+  window.location.href="dashboard.html";
+}
+</script>
+</body>
+</
