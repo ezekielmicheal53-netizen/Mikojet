@@ -18,6 +18,7 @@ input{width:100%;padding:13px;border-radius:12px;border:1.5px solid #ddd;font-si
 input:focus{border-color:#FF5A00}
 .hint{font-size:11px;color:#888;margin-top:4px}
 .btn{width:100%;padding:15px;background:linear-gradient(90deg,#FFB300,#E65100);color:#fff;border:none;border-radius:14px;font-weight:900;font-size:16px;margin-top:18px;cursor:pointer}
+.btn:disabled{opacity:0.6}
 .btn-ghost{width:100%;padding:12px;background:#FFF1E6;color:#E65100;border:none;border-radius:12px;font-weight:800;font-size:13px;margin-top:10px;cursor:pointer}
 .back{display:block;text-align:center;margin-top:14px;color:#E65100;text-decoration:none;font-weight:700;font-size:13px}
 .have{text-align:center;margin-top:12px;font-size:13px}
@@ -50,7 +51,7 @@ input:focus{border-color:#FF5A00}
 <label>Confirm PIN <span>*</span></label>
 <input id="pin2" type="password" inputmode="numeric" maxlength="6" placeholder="••••••" style="text-align:center;letter-spacing:8px;font-size:20px">
 
-<button class="btn" onclick="sendCode()">Create Account →</button>
+<button class="btn" id="createBtn" onclick="sendCode()">Create Account →</button>
 </div>
 
 <div id="step2" class="hidden">
@@ -70,14 +71,23 @@ input:focus{border-color:#FF5A00}
 </div>
 
 <script>
+// ==== MIKOJET EMAILJS DETAILS - DO NOT CHANGE ====
 const EMAILJS_PUBLIC_KEY = "M05RFqwQf8TOIGSnv";
 const EMAILJS_SERVICE_ID = "Mikojet";
 const EMAILJS_TEMPLATE_ID = "template_nua2auv";
+// Template Settings must be:
+// To Email = {{email}}
+// From Name = MIKOJET
+// Reply To = {{email}}
+// Content must contain {{passcode}}
 emailjs.init(EMAILJS_PUBLIC_KEY);
+
 let tempCode = "";
 let tempUser = {};
 let otpTime = 0;
+
 function backToForm(){ document.getElementById("step2").classList.add("hidden"); document.getElementById("step1").classList.remove("hidden"); }
+
 function sendCode(isResend=false){
   let name=document.getElementById("fullName").value.trim();
   let email=document.getElementById("email").value.trim().toLowerCase();
@@ -91,21 +101,37 @@ function sendCode(isResend=false){
   if(p1!==p2){ alert("PIN no match. Type again"); return; }
   let users=JSON.parse(localStorage.getItem("mikojet_users")||"{}");
   if(users[email]){ alert("This Gmail don get account already. Go Login."); window.location.href="login.html"; return; }
+
   tempUser={ name, email, phone, pin:p1, pinLen:6 };
   tempCode=Math.floor(100000+Math.random()*900000).toString();
   otpTime = Date.now();
   document.getElementById("showEmail").innerText=email;
+
+  let btn=document.getElementById("createBtn");
+  if(btn){ btn.disabled=true; btn.innerText="Sending Code..."; }
+
+  // These names MUST match your EmailJS template variables
   emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
-    to_email: email,
     email: email,
+    to_email: email,
     to_name: name,
     from_name: "MIKOJET",
     reply_to: email,
     passcode: tempCode
   })
-  .then(()=>{ document.getElementById("step1").classList.add("hidden"); document.getElementById("step2").classList.remove("hidden"); alert("Code sent to Gmail! Check Inbox / Spam"); })
-  .catch(e=>{ alert("EmailJS error: "+JSON.stringify(e)); });
+  .then((res)=>{
+    if(btn){ btn.disabled=false; btn.innerText="Create Account →"; }
+    document.getElementById("step1").classList.add("hidden");
+    document.getElementById("step2").classList.remove("hidden");
+    alert("Code sent to Gmail! Check Inbox / Spam");
+  })
+  .catch((e)=>{
+    if(btn){ btn.disabled=false; btn.innerText="Create Account →"; }
+    console.log("EmailJS Error:", e);
+    alert("EmailJS error: " + (e.text || e.message || JSON.stringify(e)));
+  });
 }
+
 function verifyCode(){
   let code=document.getElementById("verifyCode").value.trim();
   if((Date.now() - otpTime) / 1000 / 60 > 2){ alert("OTP expired. Resend new one."); return; }
