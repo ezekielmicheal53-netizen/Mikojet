@@ -19,13 +19,11 @@ input{width:100%;padding:13px;border-radius:12px;border:1.5px solid #ddd;font-si
 input:focus{border-color:#FF5A00}
 .hint{font-size:11px;color:#888;margin-top:4px}
 .btn{width:100%;padding:15px;background:linear-gradient(90deg,#FFB300,#E65100);color:#fff;border:none;border-radius:14px;font-weight:900;font-size:16px;margin-top:18px;cursor:pointer}
-.btn-google{width:100%;padding:13px;background:#fff;color:#333;border:1.5px solid #ddd;border-radius:14px;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
 .btn-ghost{width:100%;padding:12px;background:#FFF1E6;color:#E65100;border:none;border-radius:12px;font-weight:800;font-size:13px;margin-top:10px;cursor:pointer}
 .back{display:block;text-align:center;margin-top:14px;color:#E65100;text-decoration:none;font-weight:700;font-size:13px}
 .have{text-align:center;margin-top:12px;font-size:13px}
 .have a{color:#E65100;font-weight:800}
 .hidden{display:none!important}
-.divider{text-align:center;color:#aaa;font-size:12px;margin:16px 0}
 .code-box{background:#FFF8F3;border:1px dashed #FFB88A;border-radius:14px;padding:14px;margin-top:14px}
 </style>
 </head>
@@ -34,12 +32,6 @@ input:focus{border-color:#FF5A00}
 <div class="logo"><img src="file_0000000001c481f48e612a2be1ceb63d.png"><h1>MIKOJET</h1><p>Create your free account in 1 minute</p></div>
 
 <div id="step1">
-<button class="btn-google" onclick="signupWithGoogle()">
-<img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="20"> Continue with Google
-</button>
-<p class="hint" style="text-align:center">Google go verify your email directly. No code needed.</p>
-<div class="divider">— OR FILL DETAILS —</div>
-
 <label>Full Name <span>*</span></label>
 <input id="fullName" type="text" placeholder="e.g. John Ade">
 <div class="hint">Enter your full name as on your bank</div>
@@ -85,7 +77,6 @@ const EMAILJS_TEMPLATE_ID = "YOUR_TEMPLATE_ID";
 emailjs.init(EMAILJS_PUBLIC_KEY);
 let tempCode = "";
 let tempUser = {};
-function signupWithGoogle(){ alert("Google: Paste your Firebase Config to make real Google popup work. For now, fill form below - Gmail Code go verify you."); }
 function backToForm(){ document.getElementById("step2").classList.add("hidden"); document.getElementById("step1").classList.remove("hidden"); }
 function sendCode(isResend=false){
   let name=document.getElementById("fullName").value.trim();
@@ -123,4 +114,4 @@ function verifyCode(){
 }
 </script>
 </body>
-</
+</html>
