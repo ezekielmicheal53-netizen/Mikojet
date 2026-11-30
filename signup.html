@@ -71,7 +71,7 @@ input:focus{border-color:#FF5A00}
 
 <script>
 const EMAILJS_PUBLIC_KEY = "M05RFqwQf8TOIGSnv";
-const EMAILJS_SERVICE_ID = "service_xxxxxxx";
+const EMAILJS_SERVICE_ID = "Mikojet";
 const EMAILJS_TEMPLATE_ID = "template_nua2auv";
 emailjs.init(EMAILJS_PUBLIC_KEY);
 let tempCode = "";
@@ -97,6 +97,7 @@ function sendCode(isResend=false){
   document.getElementById("showEmail").innerText=email;
   emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
     to_email: email,
+    email: email,
     to_name: name,
     from_name: "MIKOJET",
     reply_to: email,
