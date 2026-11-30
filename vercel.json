@@ -6,4 +6,6 @@
     { "source": "/sign-in", "destination": "/login.html" },
     { "source": "/signup", "destination": "/signup.html" },
     { "source": "/sign-up", "destination": "/signup.html" },
-    { "source": "/get-started", "destination": "/
+    { "source": "/get-started", "destination": "/signup.html" }
+  ]
+}
