@@ -71,9 +71,9 @@ input:focus{border-color:#FF5A00}
 </div>
 
 <script>
-const EMAILJS_PUBLIC_KEY = "YOUR_PUBLIC_KEY";
-const EMAILJS_SERVICE_ID = "YOUR_SERVICE_ID";
-const EMAILJS_TEMPLATE_ID = "YOUR_TEMPLATE_ID";
+const EMAILJS_PUBLIC_KEY = "M05RFqwQf8TOIGSnv";
+const EMAILJS_SERVICE_ID = "Mikojet";
+const EMAILJS_TEMPLATE_ID = "template_nua2auv";
 emailjs.init(EMAILJS_PUBLIC_KEY);
 let tempCode = "";
 let tempUser = {};
@@ -94,9 +94,9 @@ function sendCode(isResend=false){
   tempUser={ name, email, phone, pin:p1, pinLen:6 };
   tempCode=Math.floor(100000+Math.random()*900000).toString();
   document.getElementById("showEmail").innerText=email;
-  emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, { to_email: email, to_name: name, code: tempCode, message: "Your MIKOJET code is: "+tempCode })
+  emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, { email: email, to_name: name, passcode: tempCode })
   .then(()=>{ document.getElementById("step1").classList.add("hidden"); document.getElementById("step2").classList.remove("hidden"); alert("Code sent to Gmail! Check Inbox / Spam"); })
-  .catch(e=>{ alert("EmailJS never set yet. Your TEST code is: "+tempCode); document.getElementById("step1").classList.add("hidden"); document.getElementById("step2").classList.remove("hidden"); });
+  .catch(e=>{ alert("EmailJS error: "+JSON.stringify(e)+". Your TEST code is: "+tempCode); document.getElementById("step1").classList.add("hidden"); document.getElementById("step2").classList.remove("hidden"); });
 }
 function verifyCode(){
   let code=document.getElementById("verifyCode").value.trim();
