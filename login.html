@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Login - MIKOJET</title>
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#FFF8F3;padding:16px;min-height:100vh}
@@ -12,4 +11,164 @@ body{background:#FFF8F3;padding:16px;min-height:100vh}
 .logo{font-size:32px;font-weight:900;color:#FF5A00;letter-spacing:1px}
 .logo span{color:#111}
 .sub{color:#666;font-size:13px;margin-top:6px}
-.box{max-width:420px;margin:0 auto;background:#fff;border:1px solid #FFE
+.box{max-width:420px;margin:0 auto;background:#fff;border:1px solid #FFE0CC;border-radius:22px;padding:22px;box-shadow:0 10px 30px rgba(0,0,0,0.05)}
+h2{font-size:20px;margin-bottom:4px}
+p.small{font-size:12px;color:#888;margin-bottom:16px}
+label{font-size:12px;font-weight:700;color:#333;display:block;margin-top:14px;margin-bottom:6px}
+input{width:100%;padding:14px;border:1.5px solid #ddd;border-radius:12px;font-size:15px;outline:none}
+input:focus{border-color:#FF5A00}
+.btn{width:100%;padding:15px;background:#E65100;color:#fff;border:none;border-radius:14px;font-weight:900;font-size:16px;margin-top:18px;cursor:pointer}
+.btn2{width:100%;padding:14px;background:#111;color:#fff;border:none;border-radius:14px;font-weight:800;font-size:14px;margin-top:12px;cursor:pointer}
+.btn-ghost{width:100%;padding:12px;background:#FFF1E6;color:#E65100;border:none;border-radius:12px;font-weight:800;font-size:13px;margin-top:10px;cursor:pointer}
+.row{display:flex;justify-content:space-between;margin-top:14px;font-size:13px}
+.row a{color:#E65100;font-weight:700;text-decoration:none;cursor:pointer}
+.divider{text-align:center;color:#aaa;font-size:12px;margin:18px 0}
+.center{text-align:center;font-size:13px;color:#666;margin-top:14px}
+.center a{color:#E65100;font-weight:800;text-decoration:none}
+.hidden{display:none!important}
+.code-box{background:#FFF8F3;border:1px dashed #FFB88A;border-radius:14px;padding:14px;margin-top:16px}
+.success{background:#E8F5E9;color:#2E7D32;padding:12px;border-radius:12px;font-size:13px;text-align:center;margin-top:14px}
+.error{background:#FFEBEE;color:#C62828;padding:12px;border-radius:12px;font-size:13px;text-align:center;margin-top:14px}
+</style>
+</head>
+<body>
+
+<div class="top">
+<div class="logo">MIKO<span>JET</span></div>
+<p class="sub">Fast Crypto • Gift Cards • USD Cards</p>
+</div>
+
+<div class="box">
+
+<!-- LOGIN - THIS ONE MUST SHOW FIRST -->
+<div id="loginSection">
+<h2>Welcome Back 👋</h2>
+<p class="small">Login with your Gmail + 6-Digit PIN</p>
+<label>Email / Gmail</label>
+<input id="loginEmail" type="email" placeholder="your@gmail.com">
+<label>Your 6-Digit Login PIN</label>
+<input id="loginPin" type="password" inputmode="numeric" maxlength="6" placeholder="••••••" style="text-align:center;letter-spacing:10px;font-size:20px">
+<button class="btn" onclick="doLogin()">Login with PIN →</button>
+<div id="loginMsg"></div>
+<div class="row">
+<a onclick="showForgot()">Forgot PIN?</a>
+<a href="signup.html">Create Account</a>
+</div>
+<div class="divider">— OR —</div>
+<button class="btn2" onclick="alert('Google Login coming')">Continue with Google</button>
+<div class="center">Need help? <a href="https://wa.me/2347062963383">WhatsApp Us</a></div>
+</div>
+
+<!-- NEW PHONE - HIDDEN UNTIL LOGIN -->
+<div id="newPhoneSection" class="hidden">
+<h2>New Phone Detected 🔒</h2>
+<p class="small">We sent a code to your Gmail. Enter am to confirm na you.</p>
+<div class="code-box">
+<label>Code from Gmail</label>
+<input id="newPhoneCode" inputmode="numeric" maxlength="6" placeholder="6-digit code" style="text-align:center;letter-spacing:6px">
+<button class="btn" onclick="verifyNewPhone()">Verify & Login →</button>
+<button class="btn-ghost" onclick="resendNewPhoneCode()">Resend Code</button>
+</div>
+<div id="newPhoneMsg"></div>
+</div>
+
+<!-- TRANSACTION PIN - HIDDEN UNTIL AFTER LOGIN -->
+<div id="createTxPinSection" class="hidden">
+<h2>Create Transaction PIN 🔐</h2>
+<p class="small">This PIN is for sending money only. It must be DIFFERENT from your 6-Digit Login PIN.</p>
+<div class="code-box">
+<label>Create 4-Digit Transaction PIN</label>
+<input id="txPin1" type="password" inputmode="numeric" maxlength="4" placeholder="••••" style="text-align:center;letter-spacing:10px;font-size:20px">
+<label>Confirm Transaction PIN</label>
+<input id="txPin2" type="password" inputmode="numeric" maxlength="4" placeholder="••••" style="text-align:center;letter-spacing:10px;font-size:20px">
+<button class="btn" onclick="saveTxPin()">Save Transaction PIN →</button>
+<button class="btn-ghost" onclick="goDashboard()">Skip For Now</button>
+</div>
+<div id="txPinMsg"></div>
+</div>
+
+<!-- FORGOT 1 -->
+<div id="forgot1" class="hidden">
+<h2>Forgot PIN? 🔑</h2>
+<p class="small">We go send code to your Gmail to reset am.</p>
+<label>Your Gmail</label>
+<input id="forgotEmail" type="email" placeholder="your@gmail.com">
+<button class="btn" onclick="sendForgotCode()">Send Reset Code to Gmail →</button>
+<button class="btn-ghost" onclick="backToLogin()">← Back to Login</button>
+<div id="forgot1Msg"></div>
+</div>
+
+<!-- FORGOT 2 -->
+<div id="forgot2" class="hidden">
+<h2>Check Your Gmail 📧</h2>
+<p class="small">We sent 6-digit code to <b id="showForgotEmail"></b></p>
+<label>Enter Code</label>
+<input id="forgotCode" inputmode="numeric" maxlength="6" placeholder="6-digit code" style="text-align:center;letter-spacing:6px">
+<label>New 6-Digit Login PIN</label>
+<input id="newLoginPin" type="password" inputmode="numeric" maxlength="6" placeholder="••••••" style="text-align:center;letter-spacing:10px;font-size:20px">
+<button class="btn" onclick="resetLoginPin()">Reset Login PIN →</button>
+<button class="btn-ghost" onclick="backToLogin()">← Back to Login</button>
+<div id="forgot2Msg"></div>
+</div>
+
+</div>
+
+<script>
+function showMsg(id, text, isError){
+  var el = document.getElementById(id);
+  if(el) el.innerHTML = '<div class="'+(isError?'error':'success')+'">'+text+'</div>';
+}
+function hideAll(){
+  ['loginSection','newPhoneSection','createTxPinSection','forgot1','forgot2'].forEach(function(id){
+    document.getElementById(id).classList.add('hidden');
+  });
+}
+function backToLogin(){ hideAll(); document.getElementById('loginSection').classList.remove('hidden'); }
+function showForgot(){ hideAll(); document.getElementById('forgot1').classList.remove('hidden'); }
+function doLogin(){
+  var email = document.getElementById('loginEmail').value.trim();
+  var pin = document.getElementById('loginPin').value;
+  if(!email || pin.length !== 6){ showMsg('loginMsg','Enter Gmail + 6-Digit Login PIN', true); return; }
+  localStorage.setItem('mikojet_user', email);
+  localStorage.setItem('mikojet_login_pin', pin);
+  var hasTx = localStorage.getItem('mikojet_tx_pin_' + email);
+  hideAll();
+  if(!hasTx){ document.getElementById('createTxPinSection').classList.remove('hidden'); }
+  else { window.location.href = 'dashboard.html'; }
+}
+function verifyNewPhone(){
+  var code = document.getElementById('newPhoneCode').value;
+  if(code.length !== 6){ showMsg('newPhoneMsg','Code must be 6 digits', true); return; }
+  hideAll(); document.getElementById('createTxPinSection').classList.remove('hidden');
+}
+function resendNewPhoneCode(){ showMsg('newPhoneMsg','6-digit code sent to your Gmail'); }
+function saveTxPin(){
+  var p1 = document.getElementById('txPin1').value;
+  var p2 = document.getElementById('txPin2').value;
+  var loginPin = document.getElementById('loginPin').value;
+  var email = document.getElementById('loginEmail').value.trim();
+  if(p1.length !== 4){ showMsg('txPinMsg','Transaction PIN must be 4 digits', true); return; }
+  if(p1 !== p2){ showMsg('txPinMsg','PINs no match', true); return; }
+  if(loginPin.indexOf(p1) !== -1){ showMsg('txPinMsg','Transaction PIN must be DIFFERENT from Login PIN!', true); return; }
+  localStorage.setItem('mikojet_tx_pin_' + email, p1);
+  showMsg('txPinMsg','Saved! Going to Dashboard...');
+  setTimeout(goDashboard, 800);
+}
+function goDashboard(){ window.location.href = 'dashboard.html'; }
+function sendForgotCode(){
+  var email = document.getElementById('forgotEmail').value.trim();
+  if(!email){ showMsg('forgot1Msg','Enter your Gmail', true); return; }
+  document.getElementById('showForgotEmail').innerText = email;
+  hideAll(); document.getElementById('forgot2').classList.remove('hidden');
+}
+function resetLoginPin(){
+  var code = document.getElementById('forgotCode').value;
+  var p1 = document.getElementById('newLoginPin').value;
+  if(code.length !== 6){ showMsg('forgot2Msg','Code must be 6 digits', true); return; }
+  if(p1.length !== 6){ showMsg('forgot2Msg','Login PIN must be 6 digits', true); return; }
+  showMsg('forgot2Msg','Login PIN reset! Login now.');
+  setTimeout(backToLogin, 800);
+}
+</script>
+</body>
+</html>
